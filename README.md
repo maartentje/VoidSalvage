@@ -1,16 +1,62 @@
 # Void Salvage
 
-A NeoForge mod for Minecraft 26.1.2. Holding a Salvage Hook can attract floating junk in suitable void locations.
+**Turn the void into a source of resources.**
 
-Use Java 25 and import the Gradle project in IntelliJ IDEA. Run `gradlew.bat build` to build or use the `runClient` Gradle task to launch the development client.
+Void Salvage is a standalone, modpack-friendly NeoForge mod for Minecraft 26.1.2. Collect floating junk with hooks, recover useful materials and automate collection with nets and wireless receivers. Designed for skyblock and questing packs, it provides an alternative resource-generation mechanic without requiring a particular progression system.
 
-By default, each player receives one Crude Hook the first time they join a world or server. Disable `general.giveStarterHook` in the common config or General Settings to turn this off. Disabling it does not mark players as having received one; they remain eligible if it is enabled before a later login. The server controls this setting in multiplayer.
+> **TODO:** Add project logo, gameplay screenshots and feature images.
 
-JEI and Jade are optional development-runtime tools, with versions in `gradle.properties`. Refresh the Gradle project in IntelliJ after changing dependencies. Neither is bundled or required by Void Salvage. When JEI is installed, Void Salvage provides a Void Salvaging category.
+## Getting started
+
+1. Join a world with open void columns. By default, you receive a Crude Hook on your first login.
+2. Hold the hook in your main hand to attract floating junk. Aim at a piece and hold right-click to retrieve it.
+3. Craft materials from junk manually or use a Salvager for additional possible rewards.
+4. Upgrade your hook, craft Salvage Nets for passive collection and use a Salvage Receiver to gather their contents wirelessly.
+
+## Features
+
+| Feature | Purpose |
+| --- | --- |
+| Crude, Reinforced and Superior Hooks | Collect floating junk; higher tiers improve collection capabilities. Hold Shift over a hook to view its server-synced stats. |
+| Junk and rarity | Four configurable rarity tiers, with better chances deeper in the void. |
+| Salvager | Processes junk into useful resources without fuel or power. |
+| Salvage Net | Collects junk automatically while loaded, with clear air beneath it. |
+| Salvage Receiver | Collects items wirelessly from connected, loaded nets. |
+| Supply Crates | Nine themed crates with randomized loot; right-click to open. |
+| Advancements | A dedicated advancement tab introduces the main mechanics. |
+| JEI and Jade | Optional integrations; neither mod is required. |
+
+Void Salvage is not a complete standalone skyblock progression pack: pack authors decide which resources and recipes are available.
+
+## Installation
+
+- Minecraft 26.1.2
+- NeoForge (development version: 26.1.2.130)
+- Java 25
+
+Install the mod JAR in the instance's `mods` directory. For multiplayer, install it on the server and clients. JEI and Jade are optional.
+
+## Configuration and modpack customization
+
+Use Mods → Void Salvage → Config or edit `config/voidsalvage-common.toml`. Dedicated servers control gameplay settings. The starter hook, allowed dimensions, hook stats, rarity weights, net clearance and timing, Salvager duration and Receiver range are configurable.
+
+Pack authors can customize junk pools, crafting and Salvager recipes, and crate loot through datapacks. An optional JSON override file also allows changing junk definitions without a datapack. See the [detailed mechanics and configuration guide](#hook-diagnostics) below.
+
+## Development
+
+Import the Gradle project using Java 25. On Windows, run:
+
+```powershell
+.\gradlew.bat clean build
+```
+
+The mod JAR is generated in `build/libs/`. Use the `runClient` Gradle task for development testing. JEI and Jade development-runtime versions are configured in `gradle.properties`; neither is bundled.
 
 ## License
 
 Void Salvage is licensed under the terms in [LICENSE.txt](LICENSE.txt). The NeoForge template files retain their MIT license notice in [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
+
+## Detailed mechanics and configuration
 
 ## Hook diagnostics
 
@@ -26,15 +72,11 @@ Hook tooltips and local range feedback use settings sent by the server on joinin
 
 Aim at an available green-outlined piece of junk and hold right-click. The white connection suspends it; the green connection pulls it towards you. Keep holding until the item is awarded, then release before starting another retrieval. Releasing, switching hooks, leaving range, or obstructing the connection cancels the attempt. A lock pauses the warning countdown while the maximum lifetime continues to elapse; if that lifetime has expired, cancelling removes the junk immediately. Each lock also has a timeout. Its owner is not exclusive: any player may retrieve it, but only one player can lock it at a time.
 
-The former `golden_hook` and `diamond_hook` IDs have been replaced by `reinforced_hook` and `superior_hook`. Existing development-world items using the old IDs may be missing. The old `golden` and `diamond` config categories are not migrated; copy any customized values to the new categories.
-
 ## Salvage Net
 
 Place the controller with an empty block directly below it; the hanging part is placed automatically. Right-click either part to open its output-only inventory and statistics. The net needs the configured number of consecutive air blocks beneath the hanging part and an allowed dimension. Its default randomized interval is 60–1200 ticks, with longer waits favored; the default clearance is five blocks. Change these in the common config or the Mods configuration screen. Saved config values override defaults.
 
 The net runs only while its controller is loaded. It uses the controller's Y with the same datapack junk definitions and rarity settings as hooks, without spawning junk entities. It pauses for obstructions, invalid settings, or a full output. If a selected item does not fit, it is retained until space is available. Compatible item transport can extract from the controller but cannot insert. A vanilla hopper directly below the hanging part obstructs the required air clearance and therefore pauses collection.
-
-For manual checks, compare a normal Overworld with a Void Superflat world with a small elevated platform, and place a block beneath one sampled column to see a blocked-column rejection. Test in the End for invalid-dimension rejections. Verify that Creative mode with debugging disabled and Survival mode with it enabled produce no report, and that normal attacks and block breaking still work. Multiplayer tests should use the server's config and confirm reports are visible only to the requester.
 
 ## Salvage Receiver
 
@@ -44,7 +86,7 @@ The Salvage Receiver manually scans already-loaded chunks for Salvage Net contro
 
 ## Salvager
 
-The Salvager processes one item at a time from the leftmost valid input slot, without fuel or power. Each output is rolled independently, so multiple outputs or none can succeed. Completed rolls are saved while waiting for room; removing the active item or changing its recipe pauses a completed roll until the original item and recipe are restored. Breaking the block drops the inventory, not uncommitted outputs. The Salvager runs only while its chunk is loaded. Collecting an item does not necessarily mean it can be processed.
+The Salvager processes one item at a time from the leftmost valid input slot, without fuel or power. Each output is rolled independently, so multiple outputs or none can succeed. Completed rolls are saved while waiting for room. Removing or replacing the active input cancels the operation without granting outputs; a subsequent operation rolls again. Completed rolls can finish after a recipe reload if the original input remains. Breaking the block drops the inventory, not uncommitted outputs. The Salvager runs only while its chunk is loaded. Collecting an item does not necessarily mean it can be processed.
 
 Add recipes using standard datapack recipe resources, for example `data/example/recipe/salvaging/example.json`:
 
@@ -62,8 +104,6 @@ Add recipes using standard datapack recipe resources, for example `data/example/
 `ingredient` uses the normal Minecraft/NeoForge ingredient format, including item tags (for example `"#minecraft:planks"`) and custom ingredients. Outputs use `id`, `count`, optional item `components`, and `chance` from 0 to 1; omitted chance defaults to 1. The non-empty `outputs` array rolls each entry independently. The global Salvager Settings processing duration applies to all recipes; it defaults to 40 ticks. The legacy `duration` recipe field is still accepted but does not control processing speed. Each operation consumes exactly one input, even if all rolls fail. Override a built-in recipe using a higher-priority datapack resource at the same path, such as `data/voidsalvage/recipe/salvaging/copper_gear.json`; `/reload` applies changes. Before rolling, changing or removing the selected recipe resets progress without consumption. Existing inputs that no longer match a recipe remain removable. Hoppers and compatible item transports can insert valid inputs and extract outputs but cannot extract inputs or insert outputs.
 
 Manual recipes are ordinary shapeless recipes at `data/voidsalvage/recipe/manual_salvaging/<junk>.json`; override or disable them using standard datapacks. Salvager recipes are at `data/voidsalvage/recipe/salvaging/<junk>.json`. Datapacks can add new resources or replace existing paths, including modded item IDs. JEI's Salvager category uses the server's recipe and duration snapshot and splits large output lists across pages. Repeated reloads hide old JEI entries; like the existing Void Salvaging integration, hidden entries may remain in JEI memory until disconnect.
-
-For in-game validation, try all 14 scrap and debris inputs, plus Copper Nugget, a Supply Crate and an unrelated vanilla item; only recipe inputs should insert, including via shift-click. Check successive stacks, inserting a new earlier slot mid-operation, removing the active item, and the 40-tick progress bar. Fill all 27 output slots, verify progress pauses and no input disappears, then make room and check resumption. Save and reload during processing and break a loaded Salvager to check inventory/progress persistence and drops. Add and override recipes with a datapack, including multiple outputs and tags; reload while processing, and verify changed or removed recipes reset safely and invalid inputs remain accessible. Also test multiple-output recipes with only partial space to verify no partial insertion or loss.
 
 ## Supply Crates
 
@@ -86,8 +126,6 @@ The built-in table paths are `data/voidsalvage/loot_table/crates/{forest,desert,
   }]
 }
 ```
-
-For in-game checks, open stacked and single crates of each type in both hands, including with a full inventory and on a multiplayer server. Confirm one crate is consumed and overflow drops without duplication, and check the End Crate can yield Ender Pearls but not Eyes of Ender. Override a table, run `/reload`, and verify the replacement takes effect; test a missing or invalid table to confirm the crate is not consumed.
 
 ## Junk definitions and rarity
 
@@ -126,8 +164,6 @@ There is not yet an in-game junk item editor. To add Iron Nugget, use the exampl
 Void Salvaging shows one entry per non-empty configured junk rarity, with additional pages for pools larger than 24 items. Each displayed item is an individual JEI output: for example, press R on Copper Nugget and choose Void Salvaging to see its Common pool alongside its normal acquisition recipes. The three hooks and Salvage Net are category catalysts. These are display entries, not Minecraft crafting recipes; the displayed rarity is the configured junk rarity, not the item's intrinsic rarity. Chances depend on height and server settings.
 
 The server sends its effective pool to clients on joining and when it changes, including after `/reload`. JEI refreshes the entries using its runtime API; the client copy is only for display and is cleared on disconnect. The server continues to control collection. The current JEI API hides old entries rather than deleting them, so repeated reloads can retain hidden entries in JEI until the world is left.
-
-For in-game validation, check all four default rarity entries and their output tooltips, R on Copper Nugget and Driftwood, and usage navigation from each hook and the net. Add Iron Nugget as Common in the override file, `/reload`, then move it to Rare and remove it, checking JEI lookup and actual hook/net collection each time. Also test a pool of more than 24 items, an empty rarity, remote multiplayer reload and disconnect, and launching without JEI or Jade and on a dedicated server. These checks require running Minecraft and have not been automated by the Gradle build.
 
 The common configuration provides shallow and deep relative rarity weights and the `shallowY` and `deepY` endpoints. The server interpolates weights using the player's current Y, clamps above and below the endpoints, excludes empty rarity pools, and normalizes the remaining weights. It chooses the rarity first, then uniformly chooses one item within that rarity. Empty or all-zero distributions produce no junk. `shallowY` must exceed `deepY`; invalid thresholds disable selection and produce a warning. Config values must be finite and non-negative. Existing hooks share the same selection rules.
 
