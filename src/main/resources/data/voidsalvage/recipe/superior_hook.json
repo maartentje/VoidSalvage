@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["DGD", "RHR", " G "],
+  "key": {"D": "minecraft:diamond", "G": "minecraft:gold_ingot", "R": "minecraft:redstone", "H": "voidsalvage:reinforced_hook"},
+  "result": {"id": "voidsalvage:superior_hook", "count": 1}
+}

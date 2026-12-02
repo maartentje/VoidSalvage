@@ -1,0 +1,16 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:rusted_plate",
+  "outputs": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 1,
+      "chance": 0.7
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 3,
+      "chance": 0.5
+    }
+  ]
+}

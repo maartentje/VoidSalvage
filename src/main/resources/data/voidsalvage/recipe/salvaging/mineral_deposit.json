@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:mineral_deposit",
+  "outputs": [
+    {
+      "id": "minecraft:coal",
+      "count": 3,
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:redstone",
+      "count": 3,
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:lapis_lazuli",
+      "count": 2,
+      "chance": 0.4
+    }
+  ]
+}

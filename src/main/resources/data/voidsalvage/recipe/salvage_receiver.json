@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["OEO", "RPR", "IGI"],
+  "key": {"O": "minecraft:obsidian", "E": "minecraft:ender_eye", "R": "minecraft:redstone", "P": "minecraft:ender_pearl", "I": "minecraft:iron_ingot", "G": "minecraft:gold_ingot"},
+  "result": {"id": "voidsalvage:salvage_receiver", "count": 1}
+}

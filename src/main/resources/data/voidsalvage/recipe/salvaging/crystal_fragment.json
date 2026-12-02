@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:crystal_fragment",
+  "outputs": [
+    {
+      "id": "minecraft:amethyst_shard",
+      "count": 3,
+      "chance": 0.8
+    },
+    {
+      "id": "minecraft:quartz",
+      "count": 2,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:glowstone_dust",
+      "count": 2,
+      "chance": 0.3
+    }
+  ]
+}

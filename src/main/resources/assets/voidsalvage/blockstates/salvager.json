@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"voidsalvage:block/salvager"},"facing=east":{"model":"voidsalvage:block/salvager","y":90},"facing=south":{"model":"voidsalvage:block/salvager","y":180},"facing=west":{"model":"voidsalvage:block/salvager","y":270}}}

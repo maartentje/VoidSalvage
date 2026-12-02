@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "voidsalvage:gemstone_cluster"
+  ],
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1
+  }
+}

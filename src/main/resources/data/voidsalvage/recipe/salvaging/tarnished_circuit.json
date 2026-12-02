@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:tarnished_circuit",
+  "outputs": [
+    {
+      "id": "minecraft:redstone",
+      "count": 4,
+      "chance": 0.8
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "count": 1,
+      "chance": 0.4
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 1,
+      "chance": 0.5
+    }
+  ]
+}

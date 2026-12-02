@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "voidsalvage:rotten_clump"
+  ],
+  "result": {
+    "id": "minecraft:string",
+    "count": 1
+  }
+}

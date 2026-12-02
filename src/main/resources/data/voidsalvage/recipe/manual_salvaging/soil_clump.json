@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "voidsalvage:soil_clump"
+  ],
+  "result": {
+    "id": "minecraft:dirt",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["STS", "TTT", "STS"],
+  "key": {"S": "minecraft:stick", "T": "minecraft:string"},
+  "result": {"id": "voidsalvage:net", "count": 1}
+}

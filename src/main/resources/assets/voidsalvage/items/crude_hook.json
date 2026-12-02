@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "voidsalvage:hook_glint",
+    "model": { "type": "minecraft:model", "model": "voidsalvage:item/crude_hook" }
+  }
+}

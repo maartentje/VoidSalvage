@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:first_salvage",
+  "display": {
+    "icon": { "id": "voidsalvage:forest_crate" },
+    "title": { "translate": "advancements.voidsalvage.open_crate.title" },
+    "description": { "translate": "advancements.voidsalvage.open_crate.description" },
+    "frame": "task"
+  },
+  "criteria": { "open_crate": { "trigger": "voidsalvage:crate_opened" } }
+}

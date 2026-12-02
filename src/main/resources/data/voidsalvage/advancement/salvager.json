@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:first_salvage",
+  "display": {
+    "icon": { "id": "voidsalvage:salvager" },
+    "title": { "translate": "advancements.voidsalvage.salvager.title" },
+    "description": { "translate": "advancements.voidsalvage.salvager.description" },
+    "frame": "task"
+  },
+  "criteria": { "obtain_salvager": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "voidsalvage:salvager" }] } } }
+}

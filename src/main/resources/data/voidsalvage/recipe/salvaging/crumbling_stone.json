@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:crumbling_stone",
+  "outputs": [
+    {
+      "id": "minecraft:cobblestone",
+      "count": 3,
+      "chance": 0.85
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 2,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:flint",
+      "count": 1,
+      "chance": 0.3
+    }
+  ]
+}

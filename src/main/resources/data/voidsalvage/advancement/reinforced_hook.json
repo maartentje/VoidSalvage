@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:first_salvage",
+  "display": {
+    "icon": { "id": "voidsalvage:reinforced_hook" },
+    "title": { "translate": "advancements.voidsalvage.reinforced_hook.title" },
+    "description": { "translate": "advancements.voidsalvage.reinforced_hook.description" },
+    "frame": "task"
+  },
+  "criteria": { "obtain_hook": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "voidsalvage:reinforced_hook" }] } } }
+}

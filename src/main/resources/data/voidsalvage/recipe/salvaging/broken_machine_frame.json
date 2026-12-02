@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:broken_machine_frame",
+  "outputs": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 2,
+      "chance": 0.8
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 1,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:iron_bars",
+      "count": 2,
+      "chance": 0.3
+    }
+  ]
+}

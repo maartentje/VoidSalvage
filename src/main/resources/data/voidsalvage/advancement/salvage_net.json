@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:salvager",
+  "display": {
+    "icon": { "id": "voidsalvage:salvage_net" },
+    "title": { "translate": "advancements.voidsalvage.salvage_net.title" },
+    "description": { "translate": "advancements.voidsalvage.salvage_net.description" },
+    "frame": "task"
+  },
+  "criteria": { "obtain_net": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "voidsalvage:salvage_net" }] } } }
+}

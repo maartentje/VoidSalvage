@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:first_salvage",
+  "display": {
+    "icon": { "id": "voidsalvage:gemstone_cluster" },
+    "title": { "translate": "advancements.voidsalvage.epic_salvage.title" },
+    "description": { "translate": "advancements.voidsalvage.epic_salvage.description" },
+    "frame": "goal"
+  },
+  "criteria": { "retrieve_epic": { "trigger": "voidsalvage:epic_junk_retrieved" } }
+}

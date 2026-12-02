@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:rotten_clump",
+  "outputs": [
+    {
+      "id": "minecraft:string",
+      "count": 2,
+      "chance": 0.85
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 2,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:rotten_flesh",
+      "count": 1,
+      "chance": 0.4
+    }
+  ]
+}

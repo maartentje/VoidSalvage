@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:root",
+  "display": {
+    "icon": { "id": "voidsalvage:copper_gear" },
+    "title": { "translate": "advancements.voidsalvage.first_salvage.title" },
+    "description": { "translate": "advancements.voidsalvage.first_salvage.description" },
+    "frame": "task"
+  },
+  "criteria": { "retrieve_junk": { "trigger": "voidsalvage:junk_retrieved" } }
+}

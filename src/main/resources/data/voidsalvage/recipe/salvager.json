@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["PPP", "SIS", "PBP"],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick",
+    "I": "minecraft:iron_bars",
+    "B": "#minecraft:wooden_buttons"
+  },
+  "result": {"id": "voidsalvage:salvager", "count": 1}
+}

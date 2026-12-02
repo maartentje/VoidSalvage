@@ -1,0 +1,30 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "voidsalvage:block/salvage_net_net",
+    "net": "voidsalvage:block/salvage_net_net"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1], "to": [15, 16, 1],
+      "faces": {"north": {"uv": [1, 0, 15, 16], "texture": "#net"}, "south": {"uv": [1, 0, 15, 16], "texture": "#net"}}
+    },
+    {
+      "from": [1, 0, 15], "to": [15, 16, 15],
+      "faces": {"north": {"uv": [1, 0, 15, 16], "texture": "#net"}, "south": {"uv": [1, 0, 15, 16], "texture": "#net"}}
+    },
+    {
+      "from": [1, 0, 1], "to": [1, 16, 15],
+      "faces": {"west": {"uv": [1, 0, 15, 16], "texture": "#net"}, "east": {"uv": [1, 0, 15, 16], "texture": "#net"}}
+    },
+    {
+      "from": [15, 0, 1], "to": [15, 16, 15],
+      "faces": {"west": {"uv": [1, 0, 15, 16], "texture": "#net"}, "east": {"uv": [1, 0, 15, 16], "texture": "#net"}}
+    },
+    {
+      "from": [1, 0, 1], "to": [15, 0, 15],
+      "faces": {"up": {"uv": [1, 1, 15, 15], "texture": "#net"}, "down": {"uv": [1, 1, 15, 15], "texture": "#net"}}
+    }
+  ]
+}

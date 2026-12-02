@@ -1,0 +1,10 @@
+{
+  "parent": "voidsalvage:reinforced_hook",
+  "display": {
+    "icon": { "id": "voidsalvage:superior_hook" },
+    "title": { "translate": "advancements.voidsalvage.superior_hook.title" },
+    "description": { "translate": "advancements.voidsalvage.superior_hook.description" },
+    "frame": "goal"
+  },
+  "criteria": { "obtain_hook": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "voidsalvage:superior_hook" }] } } }
+}

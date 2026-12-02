@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "voidsalvage:tangled_wiring"
+  ],
+  "result": {
+    "id": "minecraft:copper_nugget",
+    "count": 1
+  }
+}

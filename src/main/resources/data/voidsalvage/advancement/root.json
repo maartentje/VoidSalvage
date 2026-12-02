@@ -1,0 +1,12 @@
+{
+  "display": {
+    "icon": { "id": "voidsalvage:crude_hook" },
+    "title": { "translate": "advancements.voidsalvage.root.title" },
+    "description": { "translate": "advancements.voidsalvage.root.description" },
+    "background": "minecraft:block/obsidian",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": { "obtain_hook": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "voidsalvage:crude_hook" }] } } }
+}

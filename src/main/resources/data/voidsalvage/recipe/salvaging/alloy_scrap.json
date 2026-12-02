@@ -1,0 +1,21 @@
+{
+  "type": "voidsalvage:salvaging",
+  "ingredient": "voidsalvage:alloy_scrap",
+  "outputs": [
+    {
+      "id": "minecraft:gold_ingot",
+      "count": 1,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 2,
+      "chance": 0.6
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 1,
+      "chance": 0.5
+    }
+  ]
+}

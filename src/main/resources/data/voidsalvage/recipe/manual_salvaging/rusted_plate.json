@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "voidsalvage:rusted_plate"
+  ],
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 3
+  }
+}
