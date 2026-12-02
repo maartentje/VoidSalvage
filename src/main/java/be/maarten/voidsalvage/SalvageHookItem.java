@@ -1,7 +1,6 @@
 package be.maarten.voidsalvage;
 
 import net.minecraft.world.item.Item;
-import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -44,14 +43,5 @@ public class SalvageHookItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.description").withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.retrieve").withStyle(ChatFormatting.GRAY));
-        var values = HookSettingsPayload.clientView(tier);
-        if (values == null) {
-            tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.unsynced").withStyle(ChatFormatting.DARK_GRAY));
-        } else {
-            tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.range", values.range()).withStyle(ChatFormatting.GRAY));
-            tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.duration", String.format(Locale.ROOT, "%.2f", values.duration() / 20.0)).withStyle(ChatFormatting.GRAY));
-            tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.interval", String.format(Locale.ROOT, "%.2f", values.interval() / 20.0)).withStyle(ChatFormatting.GRAY));
-            tooltip.accept(Component.translatable("tooltip.voidsalvage.hook.limit", values.maxJunk()).withStyle(ChatFormatting.GRAY));
-        }
     }
 }
