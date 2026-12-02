@@ -15,9 +15,15 @@ public final class LootMathChecks {
         close(NetCatchMath.averagePerMinute(60, 60), 20);
         expect(SalvageNetClearanceMath.count(10, -64, 319, 5, y -> true) == 5);
         expect(SalvageNetClearanceMath.count(10, -64, 319, 5, y -> y != 6) == 2);
-        expect(SalvageNetClearanceMath.count(-60, -64, 319, 5, y -> true) == 3);
-        expect(SalvageNetClearanceMath.count(-63, -64, 319, 5, y -> true) == 0);
+        expect(SalvageNetClearanceMath.count(-60, -64, 319, 5, y -> true) == 5);
+        expect(SalvageNetClearanceMath.count(-63, -64, 319, 5, y -> { throw new AssertionError(); }) == 5);
         expect(SalvageNetClearanceMath.count(10, -64, 319, 0, y -> { throw new AssertionError(); }) == 0);
+        expect(SalvageNetClearanceMath.count(-62, -64, 319, 5, y -> {
+            expect(y == -64);
+            return true;
+        }) == 5);
+        expect(SalvageNetClearanceMath.count(-62, -64, 319, 5, y -> false) == 0);
+        expect(SalvageNetClearanceMath.count(-60, -64, 319, 5, y -> y != -64) == 2);
         double[] shallow = {75, 20, 4, 1}, deep = {25, 30, 30, 15};
         boolean[] all = {true, true, true, true};
         close(LootMath.depth(128, 128, -59), 0);
