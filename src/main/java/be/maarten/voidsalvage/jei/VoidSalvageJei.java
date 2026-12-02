@@ -135,7 +135,7 @@ public final class VoidSalvageJei implements IModPlugin {
         @Override public int getHeight() { return 108; }
         @Override public IDrawable getIcon() { return icon; }
         @Override public void setRecipe(IRecipeLayoutBuilder builder, Page page, IFocusGroup focuses) {
-            for (int i = 0; i < page.items.size(); i++) builder.addOutputSlot(18 + (i % 6) * 18, 17 + (i / 6) * 18).addItemStack(page.items.get(i).getDefaultInstance());
+            for (int i = 0; i < page.items.size(); i++) builder.addOutputSlot(18 + (i % 6) * 18, 17 + (i / 6) * 18).add(page.items.get(i).getDefaultInstance());
         }
         @Override public void draw(Page page, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
             var font = Minecraft.getInstance().font;
