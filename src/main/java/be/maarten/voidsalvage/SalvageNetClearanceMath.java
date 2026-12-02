@@ -8,7 +8,8 @@ public final class SalvageNetClearanceMath {
 
     public static int count(int controllerY, int minY, int maxY, int required, IntPredicate isAir) {
         int clear = 0;
-        for (long y = (long) controllerY - 2; clear < required && y >= minY && y <= maxY; y--) {
+        for (long y = (long) controllerY - 2; clear < required && y <= maxY; y--) {
+            if (y < minY) return required;
             if (!isAir.test((int) y)) break;
             clear++;
         }

@@ -10,8 +10,8 @@ public final class SalvageNetClearance {
 
     /**
      * Counts consecutive air blocks below the hanging part (two blocks below the
-     * controller is the first checked position). Stops at a non-air block, world
-     * boundary, or the requested limit. An unloaded column is treated as blocked.
+     * controller is the first checked position). Stops at a non-air block, the requested
+     * limit. Space below the minimum build height counts as clear. An unloaded column is treated as blocked.
      * Call on a periodic schedule or block update, not on every tick.
      */
     public static int count(ServerLevel level, BlockPos controller, int required) {
