@@ -1,11 +1,15 @@
 # Void Salvage
 
+<p align="center">
+  <img src="src/main/resources/logo.png" alt="Void Salvage logo" width="256" />
+</p>
+
 **Turn the void into a source of resources.**
 
 ![Minecraft 26.1.2](https://img.shields.io/badge/Minecraft-26.1.2-5C8A3C)
 ![NeoForge](https://img.shields.io/badge/Mod%20loader-NeoForge-orange)
 
-> **TODO:** Add project logo, gameplay screenshots and feature images.
+> **TODO:** Add gameplay screenshots and feature images.
 
 Collect floating junk from the void, recover useful materials and automate your resource supply. Void Salvage is designed for skyblock and questing modpacks, but is also usable as a standalone mod.
 
