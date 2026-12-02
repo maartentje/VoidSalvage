@@ -9,9 +9,9 @@
 ![Minecraft 26.1.2](https://img.shields.io/badge/Minecraft-26.1.2-5C8A3C)
 ![NeoForge](https://img.shields.io/badge/Mod%20loader-NeoForge-orange)
 
-> **TODO:** Add gameplay screenshots and feature images.
-
 Collect floating junk from the void, recover useful materials and automate your resource supply. Void Salvage is designed for skyblock and questing modpacks, but is also usable as a standalone mod.
+
+![Floating junk and Salvage Nets on a skyblock island](docs/images/salvaging.png)
 
 ## What you can build
 
@@ -23,6 +23,8 @@ Collect floating junk from the void, recover useful materials and automate your 
 
 Four junk rarity tiers make deeper collection more rewarding.
 
+![Void Salvage blocks and items](docs/images/blocks-and-items.png)
+
 ## Getting started
 
 1. Join a world with open void columns. By default, you receive a Crude Hook on your first login.
@@ -31,6 +33,8 @@ Four junk rarity tiers make deeper collection more rewarding.
 4. Upgrade your hook and automate collection with Salvage Nets and a Receiver.
 
 The Void Salvage advancement tab introduces the main mechanics.
+
+![Void Salvage advancements](docs/images/advancements.png)
 
 ## Modpack customization and compatibility
 
