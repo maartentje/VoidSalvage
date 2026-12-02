@@ -39,7 +39,6 @@ public class SalvagerBlockEntity extends BaseContainerBlockEntity implements Wor
     private @Nullable SalvagerRecipe activeRecipe;
     private ItemStack activeInput = ItemStack.EMPTY;
     private @Nullable RecipeMap recipeMap;
-    private boolean activeRecipeValid = true;
     private boolean inventoryDirty = true;
     private @Nullable List<ItemStack> plannedOutput;
     // Null means not rolled; an empty list is a completed roll with no successes.
@@ -100,17 +99,15 @@ public class SalvagerBlockEntity extends BaseContainerBlockEntity implements Wor
             if (activeKey != null) {
                 RecipeHolder<?> current = currentMap.byKey(activeKey);
                 if (current == null || !(current.value() instanceof SalvagerRecipe recipe) || !sameRecipe(server, recipe, activeRecipe)) {
-                    if (pendingOutputs == null) reset(); else activeRecipeValid = false;
-                } else { activeRecipe = recipe; activeRecipeValid = true; }
+                    if (pendingOutputs == null) reset();
+                } else { activeRecipe = recipe; }
             }
         }
-        // Never discard a completed roll just because its recipe was reloaded.
-        if (activeRecipe != null && !activeRecipeValid) return;
+        // A completed roll can finish using its saved results after a recipe reload.
         if (activeRecipe != null && (activeSlot < 0 || activeSlot >= INPUT_SIZE ||
                 !ItemStack.isSameItemSameComponents(activeInput, items.get(activeSlot)) ||
-                !activeRecipe.matches(new SingleRecipeInput(items.get(activeSlot)), server))) {
-            // A completed roll stays bound to its original input until it is restored.
-            if (pendingOutputs != null) return;
+                (pendingOutputs == null && !activeRecipe.matches(new SingleRecipeInput(items.get(activeSlot)), server)))) {
+            // The input was removed or replaced. Abort without granting any outputs.
             reset();
         }
         if (activeRecipe == null && inventoryDirty) {
@@ -185,7 +182,6 @@ public class SalvagerBlockEntity extends BaseContainerBlockEntity implements Wor
     }
     private void reset() {
         activeSlot = -1; activeKey = null; activeRecipe = null; activeInput = ItemStack.EMPTY; progress = 0; plannedOutput = null; pendingOutputs = null;
-        activeRecipeValid = true;
         inventoryDirty = true;
         super.setChanged();
     }
@@ -221,6 +217,6 @@ public class SalvagerBlockEntity extends BaseContainerBlockEntity implements Wor
             activeSlot = -1; activeKey = null; activeRecipe = null; activeInput = ItemStack.EMPTY; progress = 0;
             pendingOutputs = null;
         }
-        recipeMap = null; activeRecipeValid = true; plannedOutput = null; inventoryDirty = true;
+        recipeMap = null; plannedOutput = null; inventoryDirty = true;
     }
 }
