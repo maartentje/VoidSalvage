@@ -85,7 +85,7 @@ public final class JunkSpawning {
             int distance = dx * dx + dz * dz;
             if (distance < 4 || distance > radius * radius) continue;
             int maxDepth = Math.min(12, Math.max(8, settings.catchRange().get()));
-            int y = player.blockPosition().getY() - 8 - random.nextInt(maxDepth - 7);
+            int y = Math.max(level.getMinY(), player.blockPosition().getY() - 8 - random.nextInt(maxDepth - 7));
             BlockPos pos = new BlockPos(player.blockPosition().getX() + dx, y, player.blockPosition().getZ() + dz);
             var result = VoidSalvageLocations.checkColumn(level, pos);
             if (result.result() != VoidSalvageLocations.Result.VALID) { failure = result.result().name(); continue; }
