@@ -8,6 +8,7 @@
 
 ![Minecraft 26.1.2](https://img.shields.io/badge/Minecraft-26.1.2-5C8A3C)
 ![NeoForge](https://img.shields.io/badge/Mod%20loader-NeoForge-orange)
+[![CurseForge](https://img.shields.io/badge/Download-CurseForge-orange)](https://www.curseforge.com/minecraft/mc-mods/void-salvage)
 
 Collect floating junk from the void, recover useful materials and automate your resource supply. Void Salvage is designed for skyblock and questing modpacks, but is also usable as a standalone mod.
 
@@ -47,7 +48,7 @@ Void Salvage does not require a particular progression system or provide a compl
 ## Installation
 
 1. Install Minecraft Java Edition **26.1.2** and NeoForge **26.1.2.130** (the current development target).
-2. Place the Void Salvage JAR in the instance's `mods` folder. For multiplayer, install it on the server and connecting clients.
+2. Download the Void Salvage release JAR from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/void-salvage) and place it in the instance's `mods` folder. For multiplayer, install it on the server and connecting clients.
 3. Launch the game. JEI and Jade may be installed separately.
 
 ## More information
