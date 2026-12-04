@@ -8,6 +8,7 @@
 
 ![Minecraft 26.1.2](https://img.shields.io/badge/Minecraft-26.1.2-5C8A3C)
 ![NeoForge](https://img.shields.io/badge/Mod%20loader-NeoForge-orange)
+![Release 1.0.0](https://img.shields.io/badge/Release-1.0.0-blueviolet)
 [![CurseForge](https://img.shields.io/badge/Download-CurseForge-orange)](https://www.curseforge.com/minecraft/mc-mods/void-salvage)
 
 Collect floating junk from the void, recover useful materials and automate your resource supply. Void Salvage is designed for skyblock and questing modpacks, but is also usable as a standalone mod.
